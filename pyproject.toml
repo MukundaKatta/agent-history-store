@@ -20,11 +20,20 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
 ]
 
+[project.urls]
+Homepage = "https://github.com/MukundaKatta/agent-history-store"
+Repository = "https://github.com/MukundaKatta/agent-history-store"
+Issues = "https://github.com/MukundaKatta/agent-history-store/issues"
+
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.4"]
+# Tests use only the standard-library ``unittest`` module, so no test runner
+# is required.  ``ruff`` is used for linting/formatting in CI.
+dev = ["ruff>=0.4"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_history_store"]

@@ -183,10 +183,27 @@ class AgentHistoryStore:
     def last(self, session_id: str, *, n: int = 1) -> list[dict[str, Any]]:
         """Return the last *n* messages for *session_id*.
 
-        Returns an empty list if the session does not exist.
+        If *n* is greater than the number of stored messages, every message
+        is returned.  ``n=0`` returns an empty list.
+
+        Args:
+            session_id: Session to read from.
+            n:          Number of trailing messages to return.  Must be a
+                        non-negative integer.
+
+        Returns:
+            List of up to *n* trailing message dicts (deep copy).  Returns an
+            empty list if the session does not exist.
+
+        Raises:
+            ValueError: If *n* is negative.
         """
+        if n < 0:
+            raise ValueError(f"n must be >= 0, got {n}")
         msgs = self.get(session_id)
-        return msgs[-n:] if n < len(msgs) else msgs
+        if n == 0:
+            return []
+        return msgs[-n:]
 
     def count(self, session_id: str) -> int:
         """Return the number of messages for *session_id* (0 if missing)."""
